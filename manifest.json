@@ -1,6 +1,6 @@
 {
   "name": "Adib's Personalized Training Checklist",
-  "short_name": "Adib Training",
+  "short_name": "Training Tracker",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
