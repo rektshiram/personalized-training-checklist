@@ -10,6 +10,8 @@
   <title>Adib's Personalized Training Checklist v0.9.4</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2314b8a6' stroke-opacity='0.4' stroke-width='1.5'/%3E%3Cpath d='M12 42 L22 25 L31 32 L45 18 L52 24 L41 42 Z' fill='%2314b8a6' fill-opacity='0.2'/%3E%3Cpath d='M12 42 L51 42 C53 42 54 40 52 38 L44 30 L39 34 C34 31 30 27 27 22 L20 27 L12 37 C10.5 39 11 42 12 42 Z' fill='%2334d399'/%3E%3Cpath d='M14 27 L25 18 L22 26 Z' fill='%2314b8a6'/%3E%3Cpath d='M10 35 L23 35 L27 28 L33 41 L38 34 L54 34' fill='none' stroke='%23f8fafc' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f172a">
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & THEME VARIABLES
@@ -2608,5 +2610,10 @@
       else init();
     })();
   </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+</script>
 </body>
 </html>
