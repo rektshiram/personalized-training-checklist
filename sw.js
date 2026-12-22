@@ -1,74 +1,79 @@
-const CACHE_NAME = 'adib-training-v0.9.6.1';
-const CORE_ASSETS = [
+const params = new URL(self.location.href).searchParams;
+const REVISION = params.get('v') || 'v0.9.6.1';
+const CACHE_PREFIX = 'adib-training-';
+const CACHE_NAME = `${CACHE_PREFIX}${REVISION}`;
+
+const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png'
+  './icon.png',
+  './189683_2.jpg'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
-      .then(() => self.skipWaiting())
+  const requests = PRECACHE_ASSETS.map(
+    (url) => new Request(url, { cache: 'reload' })
   );
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(requests))
+  );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      ))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
+  if (event.request.method !== 'GET') return;
 
-  const url = new URL(req.url);
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Never cache GitHub API or cross-origin requests so Gist sync stays live
-  if (url.hostname === 'api.github.com' || url.hostname.endsWith('.github.com') && url.pathname.includes('/gists')) {
-    return;
-  }
-  if (url.origin !== self.location.origin) {
-    return;
-  }
-
-  // Network-first for HTML / navigation so updates roll out cleanly on GitHub Pages
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+  // Network-first for HTML navigations so updated revisions appear immediately
+  if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+      fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
-          return res;
+          return response;
         })
-        .catch(() => caches.match(req).then((m) => m || caches.match('./index.html')))
+        .catch(async () =>
+          (await caches.match('./index.html')) || (await caches.match('./'))
+        )
     );
     return;
   }
 
-  // Stale-while-revalidate for static local assets
+  // Stale-while-revalidate for local static assets
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
-          return res;
+          return response;
         })
-        .catch(() => cached);
-      return cached || fetchPromise;
+        .catch(() => cached || Response.error());
+
+      return cached || networkFetch;
     })
   );
 });
