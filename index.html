@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Adib Training" />
-  <title>Adib's Personalized Training Checklist v0.9.4.2</title>
+  <title>Adib's Personalized Training Checklist v0.9.4.3</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2314b8a6' stroke-opacity='0.4' stroke-width='1.5'/%3E%3Cpath d='M12 42 L22 25 L31 32 L45 18 L52 24 L41 42 Z' fill='%2314b8a6' fill-opacity='0.2'/%3E%3Cpath d='M12 42 L51 42 C53 42 54 40 52 38 L44 30 L39 34 C34 31 30 27 27 22 L20 27 L12 37 C10.5 39 11 42 12 42 Z' fill='%2334d399'/%3E%3Cpath d='M14 27 L25 18 L22 26 Z' fill='%2314b8a6'/%3E%3Cpath d='M10 35 L23 35 L27 28 L33 41 L38 34 L54 34' fill='none' stroke='%23f8fafc' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
   <style>
@@ -239,14 +239,23 @@
 
     /* Rest Day Switch */
     .rest-toggle-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; flex-direction: column; gap: 8px;
       padding: 10px 12px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--surface); margin-bottom: 10px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow); width: 100%; max-width: 100%; overflow: hidden;
     }
     .rest-toggle-card.active {
       border-color: rgba(168,85,247,0.6);
       background: var(--purple-soft);
+    }
+    .rest-toggle-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; min-width: 0;
+    }
+    .rest-toggle-info { flex: 1; min-width: 0; }
+    .coach-summary-card {
+      border-color: rgba(20,184,166,0.52);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--teal-soft) 100%);
     }
     .switch-wrap { position: relative; width: 44px; height: 24px; flex-shrink: 0; display: inline-block; }
     .switch-wrap input { opacity: 0; width: 0; height: 0; }
@@ -288,7 +297,9 @@
     .bottom-nav-btn .bn-ico { font-size: 1.05rem; line-height: 1; }
     .bottom-nav-btn.active { color: var(--emerald); background: var(--emerald-soft); }
 
-    .scroll-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .scroll-row { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; max-width: 100%; min-width: 0; }
+    .wrap-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+    .wrap-row .pill-btn { flex: 0 0 auto; max-width: 100%; min-height: 30px; padding: 4px 10px; font-size: 0.68rem; white-space: nowrap; }
     .pill-btn {
       flex-shrink: 0; min-height: 33px; padding: 0 11px; border-radius: 999px;
       font-size: 0.71rem; font-weight: 700; color: var(--text-dim);
@@ -350,9 +361,10 @@
     /* Weekend Optional Activity Chips */
     .activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 8px 0; }
     .act-chip {
-      display: flex; align-items: center; gap: 8px; padding: 9px 10px;
+      display: flex; align-items: center; gap: 8px; padding: 9px 10px; min-width: 0;
       border-radius: 11px; background: var(--surface-2); border: 1.5px solid var(--border); text-align: left;
     }
+    .act-chip > div { min-width: 0; }
     .act-chip .ico { font-size: 1.15rem; flex-shrink: 0; }
     .act-chip .lbl { font-size: 0.75rem; font-weight: 800; color: var(--text); }
     .act-chip .sub { font-size: 0.64rem; color: var(--text-dim); }
@@ -439,12 +451,12 @@
     .info-purple { background: var(--purple-soft); border-color: rgba(168,85,247,0.42); color: var(--purple); }
 
     /* Calendar Horizon */
-    .horizon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+    .horizon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
     .horizon-strip-wrap { display: flex; align-items: center; gap: 6px; }
     .horizon-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; flex: 1; scroll-behavior: smooth; }
     .horizon-pill {
       padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); font-size: 0.67rem; text-align: left; min-width: 96px; flex-shrink: 0;
+      background: var(--surface-2); font-size: 0.67rem; text-align: left; min-width: 104px; flex-shrink: 0;
     }
     .horizon-pill.active { border-color: var(--emerald); background: var(--emerald-soft); }
     .horizon-pill.repeated { border-color: var(--purple); }
@@ -462,6 +474,9 @@
     .cal-cell.status-partial { background: var(--amber-soft); border-color: rgba(245,158,11,0.5); }
     .cal-cell.status-rest { background: var(--purple-soft); border-color: rgba(168,85,247,0.5); }
     .cal-cell.is-today { box-shadow: inset 0 0 0 2px var(--sky); }
+    .cal-cell.is-selected:not(.is-today) { box-shadow: inset 0 0 0 2px var(--emerald); }
+    .cal-cell.is-today.is-selected { box-shadow: inset 0 0 0 2px var(--sky), 0 0 0 1px var(--emerald); }
+    .cal-cell.out-range { opacity: 0.55; }
     .cal-num { font-size: 0.72rem; font-weight: 800; display: flex; justify-content: space-between; width: 100%; align-items: center; }
     .cal-tag { font-size: 0.58rem; font-weight: 800; padding: 1px 4px; border-radius: 5px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
 
@@ -588,7 +603,7 @@
         <div>
           <div class="title-inline">
             <h1>Adib's Personalized Training Checklist</h1>
-            <span class="version-badge">v0.9.4.2</span>
+            <span class="version-badge">v0.9.4.3</span>
           </div>
           <div id="greetingLine" class="greeting-line">Good evening, Adib</div>
           <div class="chips-row">
@@ -700,7 +715,7 @@
         <div>
           <div class="title-inline">
             <span class="badge badge-emerald">Personalization &amp; Sync</span>
-            <span class="version-badge">v0.9.4.2</span>
+            <span class="version-badge">v0.9.4.3</span>
           </div>
           <h2 id="settingsTitle" style="margin:4px 0 0;font-size:1.12rem;font-weight:800;">Profile &amp; Data</h2>
         </div>
@@ -885,7 +900,7 @@
       </div>
 
       <div style="text-align:center;font-size:0.7rem;color:var(--text-dim);margin-top:14px;">
-        Adib's Personalized Training Checklist · v0.9.4.2 (v0.9.4 base + v0.9.6.1 upgrades)
+        Adib's Personalized Training Checklist · v0.9.4.3 (v0.9.4 base + v0.9.6.1 upgrades)
       </div>
     </div>
   </div>
@@ -944,25 +959,44 @@
       <div class="stack" style="gap:8px;">
         <div class="card-subtle">
           <div class="flex-between"><strong>1. Kneeling Hip Flexor Stretch</strong><span class="badge badge-sky">45s / side</span></div>
-          <p class="task-desc mt-2">Tuck tailbone gently and shift hips forward to open the front of your hips after desk work.</p>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="rec_hip"><canvas class="bio-canvas" data-bio-anim="hipflexor"></canvas></button>
+          <p class="task-desc">Tuck tailbone gently and shift hips forward to open the front of your hips after desk work.</p>
           <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="rec_hip">Open Animated Guide</button>
         </div>
         <div class="card-subtle">
           <div class="flex-between"><strong>2. Wall Calf &amp; Soleus Stretch</strong><span class="badge badge-sky">30s straight + 30s bent / side</span></div>
-          <p class="task-desc mt-2">Keep the back heel planted; bend the knee slightly to target the lower Achilles/soleus.</p>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="rec_calf"><canvas class="bio-canvas" data-bio-anim="wallcalf"></canvas></button>
+          <p class="task-desc">Keep the back heel planted; bend the knee slightly to target the lower Achilles/soleus.</p>
           <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="rec_calf">Open Animated Guide</button>
         </div>
         <div class="card-subtle">
           <div class="flex-between"><strong>3. Thoracic (T-Spine) Open Books</strong><span class="badge badge-emerald">6–8 / side</span></div>
-          <p class="task-desc mt-2">Lie on your side with knees stacked at 90°; sweep the top arm across to open chest rotation.</p>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="rec_openbook"><canvas class="bio-canvas" data-bio-anim="openbook"></canvas></button>
+          <p class="task-desc">Lie on your side with knees stacked at 90°; sweep the top arm across to open chest rotation.</p>
+          <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="rec_openbook">Open Animated Guide</button>
         </div>
         <div class="card-subtle">
           <div class="flex-between"><strong>4. World's Greatest Stretch (Lunge + Reach)</strong><span class="badge badge-emerald">4–5 / side</span></div>
-          <p class="task-desc mt-2">Step forward into a deep lunge, brace one hand, rotate torso toward the front knee, pause 2s.</p>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="rec_wgs"><canvas class="bio-canvas" data-bio-anim="wgs"></canvas></button>
+          <p class="task-desc">Step forward into a deep lunge, brace one hand, rotate torso toward the front knee, pause 2s.</p>
+          <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="rec_wgs">Open Animated Guide</button>
         </div>
         <div class="card-subtle">
-          <div class="flex-between"><strong>5. Dead Hang Decompression</strong><span class="badge badge-purple">2 × 30s</span></div>
-          <p class="task-desc mt-2">Lightly grip your doorway pull-up bar, relax shoulders, and take slow nasal breaths.</p>
+          <div class="flex-between"><strong>5. Knee-to-Wall Ankle Dorsiflexion</strong><span class="badge badge-sky">8–10 slow rocks / side</span></div>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="rec_ankle"><canvas class="bio-canvas" data-bio-anim="ankle"></canvas></button>
+          <p class="task-desc">Drive the front knee gently toward the wall while keeping the entire heel glued flat to unlock smoother stride mechanics.</p>
+          <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="rec_ankle">Open Animated Guide</button>
+        </div>
+        <div class="card-subtle">
+          <div class="flex-between"><strong>6. Cat-Cow Spinal Wave</strong><span class="badge badge-emerald">6–8 slow cycles</span></div>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="rec_catcow"><canvas class="bio-canvas" data-bio-anim="catcow"></canvas></button>
+          <p class="task-desc">On hands and knees, alternate gently arching and rounding your spine with nasal breaths.</p>
+          <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="rec_catcow">Open Animated Guide</button>
+        </div>
+        <div class="card-subtle">
+          <div class="flex-between"><strong>7. Dead Hang Decompression</strong><span class="badge badge-purple">2 × 30s</span></div>
+          <button type="button" class="canvas-btn" data-action="open-guide-from-mobility" data-val="fri_5"><canvas class="bio-canvas" data-bio-anim="hang"></canvas></button>
+          <p class="task-desc">Lightly grip your doorway pull-up bar, relax shoulders, and take slow nasal breaths.</p>
           <button type="button" class="btn-pill mt-2" style="min-height:30px;color:var(--teal);" data-action="open-guide-from-mobility" data-val="fri_5">Open Animated Guide</button>
         </div>
       </div>
@@ -1011,7 +1045,7 @@
     (function () {
       'use strict';
 
-      var APP_VERSION = 'v0.9.4.2';
+      var APP_VERSION = 'v0.9.4.3';
       var STORAGE_KEY = 'adib_training_checklist_v094';
       var GIST_CONFIG_KEY = 'adib_training_gist_config_v1';
       var GIST_FILENAME = 'adib-training-data.json';
@@ -1444,7 +1478,7 @@
 
         tue_1: { cat: 'strength', name: 'Pull-Ups (Overhand)', group: 'Home A', equip: 'Door Pull-Up Bar', muscles: ['Lats', 'Upper Back'], restSec: 120, breath: 'Exhale up · Inhale down', phases: ['Hang', 'Pull', 'Top', 'Lower'], setup: 'Overhand grip slightly wider than shoulders.', cue: 'Drive elbows to ribs; lower slowly 2–3s to full hang.', mistake: 'Swinging legs or cutting bottom hang short.', mod: '5s slow negatives or chair assist.', anim: 'pullup' },
         tue_2: { cat: 'strength', name: 'DB Floor Press', group: 'Home A', equip: 'Dumbbells + Mat', muscles: ['Chest', 'Triceps'], restSec: 90, breath: 'Inhale down · Exhale press', phases: ['Top', 'Lower', 'Kiss Floor', 'Press'], setup: 'Lie flat, knees bent, elbows tucked 45°.', cue: 'Lower until triceps kiss floor, press up cleanly.', mistake: 'Flaring elbows out 90°.', mod: 'Lighter DBs + 1s pause.', anim: 'floorpress' },
-        tue_3: { cat: 'strength', name: 'DB Bulgarian Split Squats', group: 'Home A', equip: 'Dumbbells + Chair', muscles: ['Quads', 'Glutes'], restSec: 90, breath: 'Inhale down · Exhale up', phases: ['Setup', 'Lower', 'Bottom', 'Drive'], setup: 'Stand ~2 ft ahead of chair, rear laces resting.', cue: 'Lower back knee smoothly; drive through front midfoot.', mistake: 'Standing too close or knee caving inward.', mod: 'Bodyweight holding wall.', anim: 'lunge' },
+        tue_3: { cat: 'strength', name: 'DB Bulgarian Split Squats', group: 'Home A', equip: 'Dumbbells + Chair', muscles: ['Quads', 'Glutes'], restSec: 90, breath: 'Inhale down · Exhale up', phases: ['Setup', 'Lower', 'Bottom', 'Drive'], setup: 'Stand ~2 ft ahead of chair, rear laces resting.', cue: 'Lower back knee smoothly; drive through front midfoot.', mistake: 'Standing too close or knee caving inward.', mod: 'Bodyweight holding wall.', anim: 'bulgarian' },
         tue_4: { cat: 'strength', name: 'Single-Leg DB Calf Raises', group: 'Home A', equip: 'Dumbbell + Step', muscles: ['Calves', 'Achilles'], restSec: 60, breath: 'Inhale down · Exhale up', phases: ['Flat', 'Rise', 'Peak', 'Slow Down'], setup: 'Ball of one foot on step edge, heel free.', cue: 'Full stretch down, high onto big toe for 1s, 2s lower.', mistake: 'Bouncing rapidly.', mod: 'Two-leg calf raises.', anim: 'calf' },
         tue_5: { cat: 'strength', name: 'Hanging Knee Raises', group: 'Home A', equip: 'Door Pull-Up Bar', muscles: ['Lower Abs', 'Hip Flexors'], restSec: 60, breath: 'Exhale tuck · Inhale lower', phases: ['Hang', 'Tuck', 'Curl', 'Lower'], setup: 'Dead hang still with zero swing.', cue: 'Tuck knees to chest curling pelvis up.', mistake: 'Swinging momentum.', mod: 'Lying knee raises on mat.', anim: 'kneeraise' },
 
@@ -1458,7 +1492,7 @@
         fri_1: { cat: 'strength', name: 'DB Lateral Raises', group: 'Home C', equip: 'Dumbbells', muscles: ['Side Delts'], restSec: 60, breath: 'Exhale lift · Inhale lower', phases: ['Sides', 'Raise', 'Pause', 'Control'], setup: 'Soft elbows, DBs at sides.', cue: 'Raise to T-shape shoulder height, lower 2s.', mistake: 'Shrugging traps.', mod: 'Bent 90° elbows.', anim: 'latraise' },
         fri_2: { cat: 'strength', name: 'DB Hammer Curls', group: 'Home C', equip: 'Dumbbells', muscles: ['Biceps', 'Forearms'], restSec: 60, breath: 'Exhale curl · Inhale lower', phases: ['Hang', 'Curl', 'Peak', 'Lower'], setup: 'Palms facing inward, elbows pinned.', cue: 'Curl smoothly without hip swing.', mistake: 'Swinging torso.', mod: 'Seated alternating.', anim: 'curl' },
         fri_3: { cat: 'strength', name: 'Overhead Tricep Extension', group: 'Home C', equip: 'Dumbbell', muscles: ['Triceps'], restSec: 60, breath: 'Exhale extend · Inhale lower', phases: ['Top', 'Lower', 'Stretch', 'Extend'], setup: 'Hold DB overhead, elbows narrow.', cue: 'Lower behind head, extend straight up.', mistake: 'Flaring elbows wide.', mod: 'Single lighter DB.', anim: 'tricep' },
-        fri_4: { cat: 'strength', name: 'DB Bent-Over Rear Delt Flyes', group: 'Home C', equip: 'Light Dumbbells', muscles: ['Rear Delts', 'Posture'], restSec: 60, breath: 'Exhale sweep · Inhale return', phases: ['Hinge', 'Sweep', 'Squeeze', 'Return'], setup: 'Hinge 45° flat back.', cue: 'Sweep arms wide, squeeze shoulder blades.', mistake: 'Rounding upper back.', mod: 'Seated leaning over knees.', anim: 'rdl' },
+        fri_4: { cat: 'strength', name: 'DB Bent-Over Rear Delt Flyes', group: 'Home C', equip: 'Light Dumbbells', muscles: ['Rear Delts', 'Posture'], restSec: 60, breath: 'Exhale sweep · Inhale return', phases: ['Hinge', 'Sweep', 'Squeeze', 'Return'], setup: 'Hinge 45° flat back.', cue: 'Sweep arms wide, squeeze shoulder blades.', mistake: 'Rounding upper back.', mod: 'Seated leaning over knees.', anim: 'flye' },
         fri_5: { cat: 'mobility', name: 'Dead Hang', group: 'Home C', equip: 'Door Pull-Up Bar', muscles: ['Grip', 'Spine'], restSec: 60, breath: 'Slow nasal breaths', phases: ['Grip', 'Relax', 'Breathe', 'Release'], setup: 'Overhand grip, relax shoulders.', cue: 'Breathe deep into ribs for 30–45s.', mistake: 'Dropping abruptly.', mod: 'Toes lightly on chair.', anim: 'hang' },
 
         sw_jack: { cat: 'cardio', name: 'Jumping Jacks / Step-Jacks', group: 'Indoor Cardio', equip: 'Bodyweight', muscles: ['Cardio', 'Shoulders'], restSec: 20, breath: 'Rhythmic steady breaths', phases: ['In', 'Out', 'Overhead', 'Reset'], setup: 'Tall posture, hands at sides.', cue: 'Step or jump wide raising arms overhead.', mistake: 'Slouching forward.', mod: 'Quiet step-jacks.', anim: 'jack' },
@@ -1469,8 +1503,12 @@
         sw_squat: { cat: 'cardio', name: 'Bodyweight Squats', group: 'Indoor Cardio', equip: 'Bodyweight', muscles: ['Quads', 'Glutes'], restSec: 20, breath: 'Inhale down · Exhale up', phases: ['Top', 'Lower', 'Depth', 'Drive'], setup: 'Feet shoulder-width.', cue: 'Sit hips back, drive tall.', mistake: 'Knees caving in.', mod: 'Half-depth squats.', anim: 'squat' },
         sw_bridge: { cat: 'cardio', name: 'Glute Bridges', group: 'Indoor Cardio', equip: 'Mat', muscles: ['Glutes', 'Hamstrings'], restSec: 20, breath: 'Exhale up · Inhale down', phases: ['Rest', 'Lift', 'Peak Squeeze', 'Lower'], setup: 'Lie flat, knees bent.', cue: 'Drive hips up squeezing glutes 1s.', mistake: 'Overarching back.', mod: 'Shorter hold.', anim: 'bridge' },
         sw_plank: { cat: 'cardio', name: 'Forearm Plank', group: 'Indoor Cardio', equip: 'Mat', muscles: ['Core'], restSec: 20, breath: 'Calm steady breaths', phases: ['Brace', 'Hold', 'Breathe', 'Tighten'], setup: 'Elbows under shoulders.', cue: 'Squeeze glutes & abs, straight line.', mistake: 'Sagging hips.', mod: 'Knees on mat.', anim: 'plank' },
-        rec_hip: { cat: 'mobility', name: 'Kneeling Hip Flexor Stretch', group: 'Mobility', equip: 'Mat', muscles: ['Hip Flexors'], restSec: 30, breath: 'Slow deep breaths', phases: ['Setup', 'Tuck Pelvis', 'Shift', 'Hold'], setup: 'Half-kneeling lunge.', cue: 'Tuck tailbone, shift gently forward.', mistake: 'Overarching lower back.', mod: 'Towel under knee.', anim: 'lunge' },
-        rec_calf: { cat: 'mobility', name: 'Wall Calf / Soleus Stretch', group: 'Mobility', equip: 'Wall', muscles: ['Calves', 'Achilles'], restSec: 30, breath: 'Calm even breathing', phases: ['Setup', 'Press Heel', 'Deepen', 'Switch'], setup: 'Hands on wall, step foot back.', cue: 'Rear heel flat 30s straight & bent knee.', mistake: 'Heel lifting.', mod: 'Rear foot closer.', anim: 'calf' }
+        rec_hip: { cat: 'mobility', name: 'Kneeling Hip Flexor Stretch', group: 'Mobility', equip: 'Mat', muscles: ['Hip Flexors', 'Psoas'], restSec: 30, breath: 'Slow deep breaths', phases: ['Setup', 'Tuck Pelvis', 'Shift', 'Hold'], setup: 'Half-kneeling lunge with back knee cushioned on a mat or folded towel.', cue: 'Tuck tailbone under first, squeeze back glute, then glide hips gently forward.', mistake: 'Overarching lower back instead of tucking the pelvis.', mod: 'Pad under knee or hold chair for balance.', anim: 'hipflexor' },
+        rec_calf: { cat: 'mobility', name: 'Wall Calf / Soleus Stretch', group: 'Mobility', equip: 'Wall', muscles: ['Calves', 'Soleus', 'Achilles'], restSec: 30, breath: 'Calm even breathing', phases: ['Setup', 'Straight Knee', 'Bent Knee', 'Switch'], setup: 'Hands flat against wall, step one foot back in a split stance.', cue: 'Keep rear heel glued down: 30s knee straight (calf), then 30s knee bent (soleus).', mistake: 'Rear heel lifting or turning back toes outward.', mod: 'Bring rear foot closer to reduce tension.', anim: 'wallcalf' },
+        rec_openbook: { cat: 'mobility', name: 'Thoracic (T-Spine) Open Books', group: 'Mobility', equip: 'Mat / Floor', muscles: ['T-Spine', 'Chest', 'Shoulders'], restSec: 30, breath: 'Exhale open · Inhale close', phases: ['Stack Knees', 'Lift Top Arm', 'Open Chest', 'Close'], setup: 'Lie on your side with knees bent 90° and stacked; both arms extended straight ahead with palms together.', cue: 'Keep top knee pinned down (use a pillow if needed) while sweeping top arm wide across the chest; let eyes follow your hand.', mistake: 'Letting the top knee roll up off the bottom leg and twisting the lower back.', mod: 'Place a pillow between knees and only open as far as comfortable.', anim: 'openbook' },
+        rec_wgs: { cat: 'mobility', name: "World's Greatest Stretch (Lunge + Reach)", group: 'Mobility', equip: 'Mat / Floor', muscles: ['Hip Flexors', 'Hamstrings', 'T-Spine'], restSec: 30, breath: 'Exhale reach · Inhale drop', phases: ['Deep Lunge', 'Brace Inside', 'Rotate Up', 'Pause 2s'], setup: 'Step forward into a long lunge with the back leg straight and front shin nearly vertical.', cue: 'Plant your opposite hand inside the front foot, drop the inside elbow near your ankle, then rotate torso and reach high toward the ceiling.', mistake: 'Letting the back knee sag lazily or rushing without pausing at the top.', mod: 'Drop the back knee gently onto a mat for extra stability.', anim: 'wgs' },
+        rec_ankle: { cat: 'mobility', name: 'Knee-to-Wall Ankle Dorsiflexion', group: 'Mobility', equip: 'Wall', muscles: ['Ankles', 'Soleus', 'Achilles'], restSec: 30, breath: 'Calm steady nasal breaths', phases: ['Set Distance', 'Glide Forward', 'Wall Tap', 'Return'], setup: 'Half-kneeling or split stance facing a wall, front toes ~8–12 cm from the baseboard.', cue: 'Drive the front knee straight forward toward the wall over your middle toes while keeping the entire heel flat on the ground.', mistake: 'Letting the front heel peel off the floor or knee collapsing inward.', mod: 'Slide toes closer to the wall if the heel lifts early.', anim: 'ankle' },
+        rec_catcow: { cat: 'mobility', name: 'Cat-Cow Spinal Wave', group: 'Mobility', equip: 'Mat', muscles: ['Spine', 'Core', 'Upper Back'], restSec: 30, breath: 'Inhale cow · Exhale cat', phases: ['Neutral', 'Cow Dip', 'Cat Arch', 'Reset'], setup: 'Start on hands and knees with wrists under shoulders and knees under hips.', cue: 'Move one vertebra at a time: gently drop belly lifting chest on inhale, then round mid-back high on exhale.', mistake: 'Shrugging shoulders into ears or moving too fast.', mod: 'Fold a towel under knees for cushioning.', anim: 'catcow' }
       };
 
       var modalAnimState = { active: false, guideId: 'run_form', playing: true, speed: 1, t: 0, ghost: true, muscles: true };
@@ -1553,7 +1591,220 @@
             if (anim === 'floorpress') { var py = by - 12 * s - p * 26 * s; line(cx - 12 * s, by, cx - 12 * s, py, cAccent, 5); db(cx - 12 * s, py); }
             else { var lx = cx + 16 * s + p * 24 * s; line(cx + 14 * s, by, lx, by - (1 - p) * 20 * s, cAccent, 5); line(cx - 16 * s, by, cx - 16 * s - p * 10 * s, by - 26 * s, cLimb, 4.5); }
           }
-        } else if (anim === 'plank' || anim === 'climber' || anim === 'burpee') {
+        } else if (anim === 'bulgarian') {
+          var dropB = p * 20 * s;
+          if (!isGhost) {
+            line(cx - 56 * s, fy - 22 * s, cx - 28 * s, fy - 22 * s, cProp, 4);
+            line(cx - 52 * s, fy - 22 * s, cx - 52 * s, fy, cProp, 3);
+            line(cx - 32 * s, fy - 22 * s, cx - 32 * s, fy, cProp, 3);
+          }
+          shX = cx + 6 * s; shY = fy - 62 * s + dropB; hdX = shX + 2 * s; hdY = shY - 13 * s;
+          hipX = cx + 2 * s; hipY = fy - 35 * s + dropB;
+          glow(hipX + 6 * s, hipY + 10 * s, 13);
+          // Back leg up on chair
+          var rkX = cx - 10 * s, rkY = fy - 18 * s + dropB * 0.72;
+          line(hipX, hipY, rkX, rkY, cLimb, 5);
+          line(rkX, rkY, cx - 34 * s, fy - 23 * s, cLimb, 4.5);
+          // Front leg
+          var fkX = cx + 22 * s + p * 3 * s, fkY = fy - 18 * s + dropB * 0.25;
+          line(hipX, hipY, fkX, fkY, cAccent, 5.5);
+          line(fkX, fkY, cx + 20 * s, fy, cAccent, 5.2);
+          // Torso & DB
+          line(shX, shY, hipX, hipY, cBody, 8.5);
+          circle(hdX, hdY, 7, cBody);
+          line(shX, shY + 4 * s, shX + 3 * s, shY + 26 * s, cLimb, 4.2);
+          db(shX + 3 * s, shY + 26 * s);
+        } else if (anim === 'flye') {
+          var hipF = { x: cx - 10 * s, y: fy - 36 * s };
+          var angF = 0.85;
+          shX = hipF.x + Math.sin(angF) * 30 * s; shY = hipF.y - Math.cos(angF) * 30 * s;
+          hdX = shX + Math.sin(angF) * 12 * s; hdY = shY - Math.cos(angF) * 12 * s;
+          glow(shX - 2 * s, shY + 2 * s, 13);
+          line(hipF.x, hipF.y, hipF.x - 4 * s, fy - 16 * s, cLimb, 5.5);
+          line(hipF.x - 4 * s, fy - 16 * s, hipF.x + 2 * s, fy, cLimb, 5.2);
+          line(shX, shY, hipF.x, hipF.y, cBody, 8.5);
+          circle(hdX, hdY, 7, cBody);
+          // Both arms sweep wide upward to rear-delt squeeze
+          var hx1 = shX + 6 * s - p * 22 * s, hy1 = shY + 26 * s - p * 26 * s;
+          var hx2 = shX + 10 * s + p * 18 * s, hy2 = shY + 26 * s - p * 24 * s;
+          line(shX, shY + 2 * s, hx1, hy1, cLimb, 4.4);
+          line(shX, shY + 2 * s, hx2, hy2, cAccent, 4.8);
+          db(hx1, hy1); db(hx2, hy2);
+        } else if (anim === 'burpee') {
+          if (t < 0.22) {
+            var u = t / 0.22; // drop hands down
+            shY = fy - 62 * s + u * 34 * s; hipY = fy - 34 * s + u * 12 * s;
+            shX = cx + u * 12 * s; hipX = cx - u * 6 * s;
+            line(shX, shY, hipX, hipY, cBody, 8); circle(shX + 6 * s, shY - 10 * s * (1 - u * 0.4), 6.5, cBody);
+            line(hipX, hipY, cx + 2 * s, fy - 16 * s * (1 - u * 0.3), cLimb, 5); line(cx + 2 * s, fy - 16 * s * (1 - u * 0.3), cx, fy, cLimb, 5);
+            line(shX, shY, shX + 6 * s, fy - (1 - u) * 32 * s, cAccent, 4.6);
+          } else if (t < 0.50) {
+            var u2 = (t - 0.22) / 0.28; // step back to plank
+            var p2 = Math.sin(u2 * Math.PI * 0.5);
+            shX = cx + 18 * s; shY = fy - 24 * s; hipX = cx - 4 * s - p2 * 18 * s; hipY = fy - 20 * s;
+            glow(cx, fy - 20 * s, 12);
+            line(shX, shY, hipX, hipY, cGlow, 8); circle(shX + 10 * s, shY - 6 * s, 6.5, cBody);
+            line(shX - 2 * s, shY, shX + 4 * s, fy, cAccent, 4.8);
+            line(hipX, hipY, hipX - 20 * s, fy, cLimb, 5);
+          } else if (t < 0.74) {
+            var u3 = (t - 0.50) / 0.24; // step back in
+            shX = cx + 18 * s - u3 * 12 * s; shY = fy - 26 * s - u3 * 10 * s;
+            hipX = cx - 22 * s + u3 * 18 * s; hipY = fy - 20 * s;
+            line(shX, shY, hipX, hipY, cBody, 8); circle(shX + 8 * s, shY - 8 * s, 6.5, cBody);
+            line(shX - 2 * s, shY, shX + 2 * s, fy, cAccent, 4.8);
+            line(hipX, hipY, cx + u3 * 6 * s, fy - 14 * s, cLimb, 5); line(cx + u3 * 6 * s, fy - 14 * s, cx + 2 * s, fy, cLimb, 5);
+          } else {
+            var u4 = (t - 0.74) / 0.26; // stand & reach up
+            var jump = Math.sin(u4 * Math.PI) * 8 * s;
+            shY = fy - 62 * s - jump; hipY = fy - 34 * s - jump;
+            glow(cx, shY, 11);
+            line(cx, shY, cx, hipY, cBody, 8.2); circle(cx, shY - 13 * s, 7, cBody);
+            line(cx - 4 * s, hipY, cx - 7 * s, fy - jump * 0.5, cLimb, 5); line(cx + 4 * s, hipY, cx + 7 * s, fy - jump * 0.5, cLimb, 5);
+            line(cx - 6 * s, shY, cx - 14 * s, shY - 28 * s * u4, cAccent, 4.6); line(cx + 6 * s, shY, cx + 14 * s, shY - 28 * s * u4, cAccent, 4.6);
+          }
+        } else if (anim === 'hipflexor') {
+          var shift = p * 13 * s;
+          if (!isGhost) line(cx - 38 * s, fy - 1 * s, cx - 8 * s, fy - 1 * s, cGlow, 3.5); // knee mat pad
+          hipX = cx - 12 * s + shift; hipY = fy - 30 * s;
+          shX = hipX + 1 * s; shY = hipY - 29 * s; hdX = shX + 2 * s; hdY = shY - 13 * s;
+          glow(hipX - 4 * s, hipY + 8 * s, 14);
+          // Back leg kneeling on mat
+          line(hipX, hipY, cx - 20 * s, fy - 2 * s, cLimb, 5.2);
+          line(cx - 20 * s, fy - 2 * s, cx - 44 * s, fy - 2 * s, cLimb, 4.6);
+          // Front leg bent 90 deg foot planted
+          var hKneeX = cx + 22 * s + shift * 0.55;
+          line(hipX, hipY, hKneeX, fy - 24 * s, cAccent, 5.5);
+          line(hKneeX, fy - 24 * s, cx + 26 * s, fy, cAccent, 5.2);
+          // Tall tucked torso & resting arms
+          line(shX, shY, hipX, hipY, cBody, 8.5);
+          circle(hdX, hdY, 7, cBody);
+          line(shX + 2 * s, shY + 5 * s, hipX + 6 * s, hipY + 2 * s, cLimb, 4.2);
+        } else if (anim === 'wallcalf') {
+          var wallX = cx + 38 * s;
+          if (!isGhost) line(wallX, h * 0.14, wallX, fy, cProp, 4);
+          var bend = p > 0.5 ? (p - 0.5) * 2 : 0; // first half straight knee, second half soleus bend
+          var leanW = p * 5 * s;
+          hipX = cx - 6 * s + leanW; hipY = fy - 35 * s + bend * 4 * s;
+          shX = cx + 10 * s + leanW; shY = fy - 62 * s + bend * 4 * s;
+          hdX = shX + 4 * s; hdY = shY - 13 * s;
+          glow(cx - 20 * s, fy - 12 * s, 12);
+          // Rear leg (heel glued flat)
+          var rKneeX = cx - 18 * s + bend * 8 * s, rKneeY = fy - 18 * s + bend * 3 * s;
+          line(hipX, hipY, rKneeX, rKneeY, cAccent, 5.5);
+          line(rKneeX, rKneeY, cx - 32 * s, fy, cAccent, 5.2);
+          // Front leg bent closer to wall
+          line(hipX, hipY, cx + 18 * s, fy - 20 * s, cLimb, 5.2);
+          line(cx + 18 * s, fy - 20 * s, cx + 16 * s, fy, cLimb, 4.8);
+          // Torso & hands on wall
+          line(shX, shY, hipX, hipY, cBody, 8.5);
+          circle(hdX, hdY, 7, cBody);
+          line(shX + 2 * s, shY + 4 * s, wallX - 2 * s, shY - 2 * s, cLimb, 4.4);
+          line(shX + 2 * s, shY + 8 * s, wallX - 2 * s, shY + 5 * s, cLimb, 4.2);
+        } else if (anim === 'openbook') {
+          if (!isGhost) line(cx - 58 * s, fy - 1 * s, cx + 52 * s, fy - 1 * s, cProp, 2.5);
+          // Side-lying base with stacked bent knees
+          var obHipX = cx + 6 * s, obHipY = fy - 14 * s;
+          var obShX = cx - 18 * s, obShY = fy - 22 * s;
+          var obHdX = cx - 34 * s, obHdY = fy - 25 * s;
+          // Guide arc showing top arm sweep
+          if (!isGhost) {
+            ctx.beginPath();
+            ctx.setLineDash([3 * s, 3 * s]);
+            ctx.arc(obShX, obShY, 34 * s, Math.PI * 1.06, Math.PI * 1.98, false);
+            ctx.strokeStyle = 'rgba(20,184,166,0.38)';
+            ctx.lineWidth = 1.6 * s;
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          glow(obShX, obShY + 2 * s, 15);
+          // Stacked knees resting forward on floor
+          line(obHipX, obHipY, cx + 30 * s, fy - 12 * s, cLimb, 5.2);
+          line(cx + 30 * s, fy - 12 * s, cx + 24 * s, fy - 2 * s, cLimb, 4.8);
+          line(obHipX, obHipY - 3 * s, cx + 30 * s, fy - 16 * s, cGlow, 5.2);
+          line(cx + 30 * s, fy - 16 * s, cx + 24 * s, fy - 5 * s, cGlow, 4.8);
+          // Torso & head
+          line(obShX, obShY, obHipX, obHipY, cBody, 8.8);
+          circle(obHdX + (1 - p) * 2 * s, obHdY, 7, cBody);
+          // Bottom arm anchored forward
+          line(obShX, obShY, cx + 16 * s, fy - 23 * s, cLimb, 4.2);
+          // Top arm sweeping wide across chest like opening a book
+          var sweepAng = p * 2.85; // 0 (forward right) -> pi (open left)
+          var handX = obShX + Math.cos(sweepAng) * 34 * s;
+          var handY = obShY - Math.sin(sweepAng) * 34 * s;
+          line(obShX, obShY, handX, handY, cAccent, 5.2);
+          circle(handX, handY, 3.3, cAccent);
+        } else if (anim === 'wgs') {
+          var wHipX = cx - 4 * s, wHipY = fy - 26 * s;
+          var wShX = cx + 18 * s, wShY = fy - 33 * s;
+          var wHdX = cx + 28 * s, wHdY = fy - 42 * s;
+          // Guide arc showing vertical reach
+          if (!isGhost) {
+            ctx.beginPath();
+            ctx.setLineDash([3 * s, 3 * s]);
+            ctx.arc(wShX, wShY, 34 * s, -Math.PI * 0.55, Math.PI * 0.42, false);
+            ctx.strokeStyle = 'rgba(20,184,166,0.38)';
+            ctx.lineWidth = 1.6 * s;
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          glow(wHipX + 8 * s, wHipY + 6 * s, 13);
+          glow(wShX, wShY, 12);
+          // Long back leg straight
+          line(wHipX, wHipY, cx - 26 * s, fy - 13 * s, cLimb, 5.2);
+          line(cx - 26 * s, fy - 13 * s, cx - 46 * s, fy, cLimb, 4.8);
+          // Front deep lunge leg
+          line(wHipX, wHipY, cx + 28 * s, fy - 26 * s, cGlow, 5.6);
+          line(cx + 28 * s, fy - 26 * s, cx + 28 * s, fy, cGlow, 5.2);
+          // Torso & head
+          line(wShX, wShY, wHipX, wHipY, cBody, 8.2);
+          circle(wHdX - p * 2 * s, wHdY - p * 2 * s, 6.8, cBody);
+          // Support arm braced inside front foot
+          line(wShX - 2 * s, wShY, cx + 16 * s, fy, cLimb, 4.4);
+          // Rotating arm: from low near ankle (1.25 rad) up overhead (-1.57 rad)
+          var rAng = 1.25 - p * 2.82;
+          var rHandX = wShX + Math.cos(rAng) * 34 * s;
+          var rHandY = wShY + Math.sin(rAng) * 34 * s;
+          line(wShX, wShY, rHandX, rHandY, cAccent, 5.2);
+          circle(rHandX, rHandY, 3.3, cAccent);
+        } else if (anim === 'ankle') {
+          var aWallX = cx + 34 * s;
+          if (!isGhost) line(aWallX, h * 0.18, aWallX, fy, cProp, 4);
+          var glide = p * 20 * s;
+          var fHeelX = cx + 4 * s, fKneeX = cx + 12 * s + glide, fKneeY = fy - 24 * s;
+          hipX = cx - 10 * s + glide * 0.55; hipY = fy - 34 * s + p * 3 * s;
+          shX = hipX + 6 * s; shY = hipY - 26 * s; hdX = shX + 3 * s; hdY = shY - 12 * s;
+          glow(fHeelX + 5 * s, fy - 5 * s, p > 0.7 ? 13 : 10);
+          // Back leg kneeling/resting
+          line(hipX, hipY, cx - 26 * s, fy - 2 * s, cLimb, 5);
+          line(cx - 26 * s, fy - 2 * s, cx - 44 * s, fy - 2 * s, cLimb, 4.6);
+          // Front ankle & flat planted foot
+          line(hipX, hipY, fKneeX, fKneeY, cAccent, 5.5);
+          line(fKneeX, fKneeY, fHeelX + 4 * s, fy - 2 * s, cAccent, 5.2);
+          line(fHeelX, fy - 1 * s, cx + 21 * s, fy - 1 * s, cGlow, 4.6); // flat foot
+          // Torso & subtle balance arm to wall
+          line(shX, shY, hipX, hipY, cBody, 8.2);
+          circle(hdX, hdY, 6.8, cBody);
+          line(shX + 2 * s, shY + 5 * s, aWallX - 2 * s, shY + 6 * s, cLimb, 3.8);
+        } else if (anim === 'catcow') {
+          var handCC = cx + 26 * s, kneeCC = cx - 24 * s;
+          var hipCCY = fy - 30 * s, shCCY = fy - 30 * s;
+          var arch = (p * 2 - 1) * 16 * s; // -16 cow dip, +16 cat arch
+          glow(cx + 1 * s, shCCY - arch * 0.5, 14);
+          // Arms & thighs vertical
+          line(handCC, shCCY, handCC, fy, cLimb, 4.6);
+          line(kneeCC, hipCCY, kneeCC, fy, cLimb, 5.2);
+          line(kneeCC, fy - 1 * s, kneeCC - 18 * s, fy - 1 * s, cLimb, 4.6);
+          // Curved spine via quadraticCurveTo
+          ctx.beginPath();
+          ctx.moveTo(kneeCC, hipCCY);
+          ctx.quadraticCurveTo(cx + 1 * s, shCCY - arch * 1.4, handCC, shCCY);
+          ctx.strokeStyle = cGlow;
+          ctx.lineWidth = 8.5 * s;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          // Head moves opposite spine curve
+          circle(handCC + 11 * s, shCCY - 5 * s + arch * 0.48, 6.8, cBody);
+        } else if (anim === 'plank' || anim === 'climber') {
           shX = cx + 22 * s; shY = fy - 24 * s; hipX = cx - 18 * s; hipY = fy - 18 * s;
           line(shX, shY, hipX, hipY, cGlow, 8); circle(shX + 10 * s, shY - 5 * s, 6.5, cBody); line(shX - 2 * s, shY, shX + 2 * s, fy, cLimb, 5);
           if (anim === 'climber') { var kx = hipX + p * 24 * s; line(hipX, hipY, kx, fy - 10 * s, cAccent, 5); line(hipX, hipY, hipX - 22 * s, fy, cLimb, 4.5); }
@@ -2026,12 +2277,14 @@
           '<div class="progress-track mt-2" style="height:6px;"><div class="progress-fill" style="width:' + pct + '%;' + (rest ? 'background:var(--purple);' : '') + '"></div></div></div>';
 
         var restToggle = '<div class="rest-toggle-card' + (rest ? ' active' : '') + '">' +
-          '<div><div style="font-size:0.82rem;font-weight:800;">' + (rest ? '🛌 Rest Day Active (Zero Penalty)' : 'Mark as Rest Day') + '</div>' +
-          '<div style="font-size:0.69rem;color:var(--text-muted);">' + (rest ? 'Replaces workout/run with light recovery habits.' : 'Toggle on for recovery, rain, fatigue, or soreness.') + '</div>' +
-          (rest ? '<div class="scroll-row mt-2">' + REST_REASONS.map(function (r) {
-            return '<button type="button" class="pill-btn' + (rest.reason === r.id ? ' active-purple' : '') + '" style="min-height:28px;font-size:0.66rem;" data-action="set-rest-reason" data-date="' + esc(dIso) + '" data-val="' + r.id + '">' + r.label + '</button>';
+          '<div class="rest-toggle-head">' +
+          '<div class="rest-toggle-info"><div style="font-size:0.82rem;font-weight:800;">' + (rest ? '🛌 Rest Day Active (Zero Penalty)' : 'Mark as Rest Day') + '</div>' +
+          '<div style="font-size:0.69rem;color:var(--text-muted);">' + (rest ? 'Replaces workout/run with light recovery habits.' : 'Toggle on for recovery, rain, fatigue, or soreness.') + '</div></div>' +
+          '<label class="switch-wrap" aria-label="Toggle rest day"><input type="checkbox" data-rest-toggle="' + esc(dIso) + '"' + (rest ? ' checked' : '') + ' /><span class="switch-track"></span></label></div>' +
+          (rest ? '<div class="wrap-row">' + REST_REASONS.map(function (r) {
+            return '<button type="button" class="pill-btn' + (rest.reason === r.id ? ' active-purple' : '') + '" data-action="set-rest-reason" data-date="' + esc(dIso) + '" data-val="' + r.id + '">' + r.label + '</button>';
           }).join('') + '</div>' : '') +
-          '</div><label class="switch-wrap"><input type="checkbox" data-rest-toggle="' + esc(dIso) + '"' + (rest ? ' checked' : '') + ' /><span class="switch-track"></span></label></div>';
+          '</div>';
 
         var body = items.map(function (it) {
           if (it.isRun) return renderRunCard(dIso, it);
@@ -2047,7 +2300,7 @@
                   '<span class="ico">' + ch.ico + '</span><div style="flex:1;"><div class="lbl">' + ch.label + '</div><div class="sub">' + ch.sub + '</div></div>' + mobBtn + '</button>';
               }).join('') + '</div>' +
               (wa.chips.indexOf('mobility_flow') >= 0 ? '<div class="info-banner info-teal flex-between"><span><strong>Mobility Flow selected:</strong> Hips, ankles &amp; T-spine routine ready.</span><button type="button" class="btn-pill btn-teal" style="min-height:30px;" data-action="open-mobility-modal">Open Flow Popout ↗</button></div>' : '<button type="button" class="btn-pill mt-2" style="color:var(--teal);" data-action="open-mobility-modal">🧘 Preview Mobility Flow Movements ↗</button>') +
-              (wa.chips.indexOf('shakeout_jog') >= 0 ? '<div class="ctrl-label mt-2">Shakeout Jog Shoe</div><div class="scroll-row">' + SHOES.map(function (sh) {
+              (wa.chips.indexOf('shakeout_jog') >= 0 ? '<div class="ctrl-label mt-2">Shakeout Jog Shoe</div><div class="wrap-row">' + SHOES.map(function (sh) {
                 return '<button type="button" class="pill-btn' + ((state.dayShoe[dIso] || '361 Degrees O2') === sh ? ' active-purple' : '') + '" data-action="select-shoe" data-date="' + esc(dIso) + '" data-shoe="' + esc(sh) + '">👟 ' + esc(sh) + '</button>';
               }).join('') + '</div>' : '') +
               '</article>';
@@ -2092,7 +2345,7 @@
         for (var w = 1; w <= state.phaseMap.length; w++) {
           var wst = weekStartIso(w), st = computeWeekStats(w), bw = baseWeekFor(w), isRep = w > 1 && bw === baseWeekFor(w - 1);
           pills += '<button type="button" class="horizon-pill' + (w === state.week ? ' active' : '') + (isRep ? ' repeated' : '') + '" data-action="cal-jump-week" data-val="' + w + '">' +
-            '<div style="font-weight:800;">Wk ' + w + (isRep ? ' ↺' : '') + '</div>' +
+            '<div style="font-weight:800;">Week ' + w + (isRep ? ' ↺' : '') + '</div>' +
             '<div style="font-size:0.60rem;opacity:0.8;">' + (wst ? fmtShortDate(wst) : 'Phase ' + Math.ceil(bw / 4)) + '</div>' +
             '<div class="mini-bar" style="width:100%;margin-top:4px;"><div class="mini-bar-fill" style="width:' + st.pct + '%;"></div></div></button>';
         }
@@ -2110,7 +2363,10 @@
             tag = r ? 'REST' : sl ? (sl === 'mon' ? 'R1' : sl === 'wed' ? 'R2' : 'R3') : (di === 1 ? 'HA' : di === 3 ? 'HB' : di === 4 ? 'HC' : 'OPT');
             if (r) stCls = 'status-rest'; else if (p >= 80) stCls = 'status-done'; else if (p >= 40) stCls = 'status-partial';
           }
-          cells += '<button type="button" class="cal-cell ' + (cur.getMonth() === mo ? '' : 'out-month ') + stCls + (cIso === today ? ' is-today' : '') + '" data-action="cal-cell" data-date="' + cIso + '">' +
+          var outRng = (state.profile.planStarted && !pos) ? ' out-range' : '';
+          var selCls = (cIso === state.calSelectedDate) ? ' is-selected' : '';
+          var cellLabel = fmtShortDate(cIso) + (pos ? ' — Week ' + pos.weekNum + ', ' + DAY_FULL[DAYS[pos.dayIdx]] + (tag ? ' (' + tag + ')' : '') : ' (outside active plan)');
+          cells += '<button type="button" class="cal-cell ' + (cur.getMonth() === mo ? '' : 'out-month ') + stCls + outRng + selCls + (cIso === today ? ' is-today' : '') + '" data-action="cal-cell" data-date="' + cIso + '" aria-label="' + esc(cellLabel) + '" title="' + esc(cellLabel) + '">' +
             '<div class="cal-num"><span>' + cur.getDate() + '</span></div>' + (tag ? '<span class="cal-tag">' + tag + '</span>' : '') + '</button>';
         }
         return '<div class="card mb-2"><div class="flex-between mb-2"><div><div class="ctrl-label" style="margin:0;">Plan Horizon (' + state.phaseMap.length + ' Weeks)</div>' +
@@ -2158,7 +2414,20 @@
         var coachTip = (latest - state.profile.goalKg) > 4
           ? 'Steady ~0.4–0.7 kg/wk cut: protect 135–160 g protein, keep easy runs conversational (7:00–8:30/km), and let strength + sleep do the heavy lifting.'
           : 'Closing in on goal weight: prioritize recovery, 7.5–8h sleep, and consistent 6:00/km pace blocks without forcing extra volume.';
+        var kgLeft = Math.max(0, latest - state.profile.goalKg);
+        var coachCard = '<section class="card coach-summary-card">' +
+          '<div class="flex-between mb-2"><div><h2 style="margin:0;font-size:1.05rem;font-weight:800;color:var(--teal);">Adaptive Coach Summary</h2>' +
+          '<div style="font-size:0.71rem;color:var(--text-dim);">Live guidance based on your weigh-in trend &amp; Week ' + state.week + ' recovery load</div></div>' +
+          '<div class="chips-row" style="margin-top:0;">' +
+          '<span class="badge badge-teal">Week ' + state.week + ' · ' + st.pct + '%</span>' +
+          '<span class="badge ' + (st.restCnt >= 2 ? 'badge-purple' : 'badge-muted') + '">' + st.restCnt + ' rest ' + (st.restCnt === 1 ? 'day' : 'days') + '</span>' +
+          '<span class="badge badge-emerald">' + kgLeft.toFixed(1) + ' kg to goal</span>' +
+          '</div></div>' +
+          '<p style="margin:0;font-size:0.81rem;color:var(--text-muted);line-height:1.48;">' + esc(coachTip) + (st.restCnt >= 2 ? ' <strong class="text-purple">(' + st.restCnt + ' rest days logged this week — repeating Week ' + state.week + ' is recommended.)</strong>' : '') + '</p>' +
+          (state.profile.adaptiveEnabled && st.restCnt >= 2 ? '<div class="mt-2"><button type="button" class="btn-pill btn-purple" style="min-height:32px;" data-action="adapt-repeat-week">Repeat Week ' + state.week + ' (+1 wk)</button></div>' : '') +
+          '</section>';
         return '<div class="stack">' +
+          coachCard +
           '<div class="card"><div class="flex-between mb-2"><div><h2 style="margin:0;font-size:1.08rem;font-weight:800;">Body Metrics &amp; Calculators</h2><div style="font-size:0.71rem;color:var(--text-dim);">Mifflin-St Jeor BMR/TDEE · WHtR · MY CPG 2023 / WHO BMI</div></div>' +
           '<div class="seg-group" style="min-width:170px;"><button type="button" class="seg-btn' + (state.profile.bmiStandard === 'MY_CPG_2023' ? ' active-teal' : '') + '" data-action="set-bmi-std" data-val="MY_CPG_2023">MY CPG 2023</button><button type="button" class="seg-btn' + (state.profile.bmiStandard === 'WHO' ? ' active-teal' : '') + '" data-action="set-bmi-std" data-val="WHO">WHO</button></div></div>' +
           '<div class="metrics-grid">' +
@@ -2167,7 +2436,6 @@
           '<div class="metric-card"><div class="lbl">BMR / TDEE</div><div class="val">' + (bmrInfo ? bmrInfo.tdee + '' : '—') + '</div><div class="sub">' + (bmrInfo ? 'BMR ' + bmrInfo.bmr + ' kcal' : 'Set height &amp; age') + '</div></div>' +
           '<div class="metric-card"><div class="lbl">WHtR</div><div class="val' + (whtr ? (whtr < 0.5 ? ' text-emerald' : ' text-amber') : '') + '">' + (whtr ? whtr.toFixed(2) : '—') + '</div><div class="sub">' + (whtr ? (whtr < 0.5 ? 'Healthy (<0.50)' : 'Elevated (≥0.50)') : 'Log waist cm below') + '</div></div>' +
           '</div>' +
-          '<div class="info-banner info-teal mt-2"><strong>Adaptive Coach Summary:</strong> ' + esc(coachTip) + (st.restCnt >= 2 ? ' <em>(' + st.restCnt + ' rest days this week — repeating Week ' + state.week + ' is recommended.)</em>' : '') + '</div>' +
           '<div class="progress-track mt-2"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
           '<form id="weighInForm" class="wi-form mt-3">' +
           '<div class="wi-field"><label class="ctrl-label" for="wiDate">Date</label><input type="date" id="wiDate" value="' + realTodayIso() + '" required /></div>' +
@@ -2175,7 +2443,7 @@
           '<div class="wi-field" style="max-width:110px;"><label class="ctrl-label" for="wiWaist">Waist (cm)</label><input type="number" id="wiWaist" step="0.5" min="40" max="200" placeholder="Optional" /></div>' +
           '<div class="wi-field"><label class="ctrl-label" for="wiNote">Note</label><input type="text" id="wiNote" placeholder="Morning fasted" /></div>' +
           '<button type="submit" class="btn-pill btn-emerald" style="min-height:40px;">+ Log</button></form></div>' +
-          '<div class="card"><div class="ctrl-label mb-2">Trend Chart (83 → 78 kg)</div>' + chart + '</div>' +
+          '<div class="card"><div class="ctrl-label mb-2">Trend Chart (' + state.profile.startKg.toFixed(1) + ' → ' + state.profile.goalKg.toFixed(1) + ' kg)</div>' + chart + '</div>' +
           '<div class="card"><div class="ctrl-label mb-2">Weigh-In History</div><div class="stack">' + rows + '</div></div></div>';
       }
 
@@ -2390,7 +2658,7 @@
             case 'export-download':
               var j = JSON.stringify({ app: "Adib's Personalized Training Checklist", version: APP_VERSION, exportedAt: new Date().toISOString(), data: sanitizeState(state) }, null, 2);
               document.getElementById('backupJsonBox').value = j;
-              try { var b2 = new Blob([j], { type: 'application/json' }), u2 = URL.createObjectURL(b2), a2 = document.createElement('a'); a2.href = u2; a2.download = 'adib-training-v0942.json'; document.body.appendChild(a2); a2.click(); document.body.removeChild(a2); } catch (err) {} break;
+              try { var b2 = new Blob([j], { type: 'application/json' }), u2 = URL.createObjectURL(b2), a2 = document.createElement('a'); a2.href = u2; a2.download = 'adib-training-v0943.json'; document.body.appendChild(a2); a2.click(); document.body.removeChild(a2); } catch (err) {} break;
             case 'export-copy':
               var jc = JSON.stringify({ app: "Adib's Personalized Training Checklist", version: APP_VERSION, exportedAt: new Date().toISOString(), data: sanitizeState(state) }, null, 2);
               var ta = document.createElement('textarea'); ta.value = jc; document.body.appendChild(ta); ta.select();
@@ -2435,6 +2703,39 @@
             case 'set-horizon-view': state.calHorizonView = val; saveState(false); renderAll(); break;
             case 'strip-scroll': var hs = document.getElementById('calHorizonStrip'); if (hs) hs.scrollLeft += parseInt(val, 10) || 200; break;
             case 'cal-jump-week': state.week = parseInt(val, 10) || 1; state.viewMode = 'checklist'; saveState(false); renderAll(); break;
+            case 'cal-cell':
+              if (!dAttr) break;
+              if (!state.profile.planStarted || !state.profile.planStartDate) {
+                showToast('Set a Plan Start Date above to link calendar dates');
+                var sbEl = document.getElementById('setupBannerWrap');
+                if (sbEl && sbEl.scrollIntoView) sbEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                break;
+              }
+              var calPos = getWeekDayFromDate(dAttr);
+              if (!calPos) {
+                var gfIso = goalFinishIso();
+                showToast(dAttr < state.profile.planStartDate ? 'Before plan start (' + fmtShortDate(state.profile.planStartDate) + ')' : 'After plan finish (' + (gfIso ? fmtShortDate(gfIso) : 'end') + ')');
+                break;
+              }
+              state.week = calPos.weekNum;
+              state.selectedDayIdx = calPos.dayIdx;
+              state.calSelectedDate = dAttr;
+              state.calMonthIso = dAttr.slice(0, 7) + '-01';
+              state.viewMode = 'checklist';
+              state.subView = 'day';
+              saveState(false);
+              renderAll();
+              (function () {
+                var dtWrap = document.getElementById('dayTabs');
+                if (dtWrap) {
+                  var actTab = dtWrap.querySelector('.day-tab.active');
+                  if (actTab && actTab.scrollIntoView) actTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+                var ccEl = document.getElementById('checklistControls');
+                if (ccEl && ccEl.scrollIntoView) ccEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              })();
+              showToast('Week ' + calPos.weekNum + ' · ' + DAY_FULL[DAYS[calPos.dayIdx]] + ' (' + fmtShortDate(dAttr) + ')');
+              break;
             case 'cal-prev': var pm = parseIso(state.calMonthIso); pm.setMonth(pm.getMonth() - 1); state.calMonthIso = toIso(new Date(pm.getFullYear(), pm.getMonth(), 1)); saveState(false); renderAll(); break;
             case 'cal-next': var nm = parseIso(state.calMonthIso); nm.setMonth(nm.getMonth() + 1); state.calMonthIso = toIso(new Date(nm.getFullYear(), nm.getMonth(), 1)); saveState(false); renderAll(); break;
             case 'cal-today': var td = realTodayIso(); state.calMonthIso = td.slice(0, 7) + '-01'; saveState(false); renderAll(); break;
