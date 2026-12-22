@@ -1,14 +1,27 @@
 {
   "name": "Adib's Personalized Training Checklist",
-  "short_name": "Training Tracker",
-  "start_url": "./index.html",
+  "short_name": "AK47 Training",
+  "description": "12-week sub-30:00 5K progression, 83kg to 78kg fat-loss checklist, biomechanical form library, 4-shoe rotation tracker, and Private GitHub Gist sync.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0f17",
+  "theme_color": "#0f1724",
+  "categories": [
+    "health",
+    "fitness",
+    "lifestyle"
+  ],
   "icons": [
     {
-      "src": "icon.png",
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
